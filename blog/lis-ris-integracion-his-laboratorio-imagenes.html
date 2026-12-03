@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LIS y RIS: qué son y cómo se conectan con el HIS de una clínica | Medinet</title>
+<meta name="description" content="Qué es un LIS (sistema de laboratorio) y un RIS (sistema de imagenología), en qué se diferencian del HIS y del PACS, y cómo debe funcionar la integración entre ellos.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://medinetapp.com/blog/lis-ris-integracion-his-laboratorio-imagenes">
+<meta property="og:type" content="article">
+<meta property="og:title" content="LIS y RIS: qué son y cómo se conectan con el HIS de una clínica">
+<meta property="og:description" content="Qué es un LIS (sistema de laboratorio) y un RIS (sistema de imagenología), en qué se diferencian del HIS y del PACS, y cómo debe funcionar la integración entre ellos.">
+<meta property="og:url" content="https://medinetapp.com/blog/lis-ris-integracion-his-laboratorio-imagenes">
+<meta property="og:site_name" content="Medinet">
+<meta property="og:locale" content="es_CL">
+<meta property="og:image" content="https://medinetapp.com/assets/blog/lis-ris-integracion-his-laboratorio-imagenes-portada.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "LIS y RIS: qué son y cómo se conectan con el HIS de una clínica",
+  "description": "Qué es un LIS (sistema de laboratorio) y un RIS (sistema de imagenología), en qué se diferencian del HIS y del PACS, y cómo debe funcionar la integración entre ellos.",
+  "datePublished": "2026-11-24",
+  "dateModified": "2026-11-24",
+  "inLanguage": "es",
+  "author": {
+    "@type": "Organization",
+    "name": "Medinet",
+    "url": "https://medinetapp.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Medinet",
+    "url": "https://medinetapp.com/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://cdn.grapesjs.com/workspaces/cmhxptjkg1vmqhtj9atld96o3/assets/e4b04e76-b7e1-4c9e-aca3-fbc78c1787a3__logo-medinet.png"
+    }
+  },
+  "mainEntityOfPage": "https://medinetapp.com/blog/lis-ris-integracion-his-laboratorio-imagenes"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Qué es un LIS?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Un LIS (Laboratory Information System, o sistema de información de laboratorio) es el software que gestiona el trabajo del laboratorio clínico: recibe las órdenes de exámenes, identifica las muestras, se conecta con los equipos analizadores, permite validar los resultados y los entrega al médico."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué es un RIS y en qué se diferencia de un PACS?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Un RIS (Radiology Information System, o sistema de información radiológica) gestiona el flujo de trabajo de imagenología: agenda de exámenes, recepción del paciente, lista de trabajo de cada equipo, dictado e informe del radiólogo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cómo debería funcionar la integración con el HIS?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cuando los sistemas están integrados, la información viaja sola entre ellos y nadie vuelve a digitarla:"
+      }
+    }
+  ]
+}
+</script>
+<style>
+  :root {
+    --navy: #1E3A8A;
+    --blue: #1D4ED8;
+    --blue-strong: #2050E0;
+    --blue-dark: #0D47A1;
+    --blue-soft: #EBF1FE;
+    --blue-line: #D6E2FB;
+    --green-bg: #86EFAC;
+    --green-text: #166534;
+    --ink: #1F2937;
+    --muted: #4B5563;
+    --line: #E5E7EB;
+    --white: #FFFFFF;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--ink);
+    background: var(--white);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--blue); }
+  img { max-width: 100%; display: block; }
+
+  /* Encabezado */
+  .site-header {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--white);
+    border-bottom: 1px solid var(--line);
+  }
+  .header-inner {
+    max-width: 1200px; margin: 0 auto; padding: 14px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  }
+  .header-inner .logo img { height: 38px; width: auto; }
+  .main-nav { display: flex; gap: 28px; }
+  .main-nav a {
+    color: var(--ink); text-decoration: none; font-weight: 600; font-size: 16px;
+  }
+  .main-nav a:hover { color: var(--blue); }
+  .header-actions { display: flex; gap: 12px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 12px 22px; border-radius: 8px;
+    background: var(--blue-strong); color: var(--white);
+    font-weight: 600; font-size: 16px; text-decoration: none; border: 0;
+    transition: background .2s;
+  }
+  .btn:hover { background: var(--blue-dark); }
+  .btn svg { width: 20px; height: 20px; }
+
+  /* Portada del artículo */
+  .hero {
+    background: linear-gradient(135deg, #F4F7FE 0%, #E3ECFD 55%, #CFDDFB 100%);
+    border-bottom: 1px solid var(--blue-line);
+  }
+  .hero-inner { max-width: 880px; margin: 0 auto; padding: 72px 24px 56px; }
+  .badge {
+    display: inline-block; padding: 6px 14px; border-radius: 999px;
+    background: var(--green-bg); color: var(--green-text);
+    font-weight: 700; font-size: 14px; letter-spacing: .04em; text-transform: uppercase;
+  }
+  .hero h1 {
+    margin: 20px 0 18px; color: var(--navy);
+    font-size: clamp(30px, 4.6vw, 48px); line-height: 1.15; font-weight: 800; letter-spacing: -.01em;
+  }
+  .hero .lead { margin: 0; font-size: 19px; color: var(--muted); max-width: 760px; }
+  .meta {
+    margin-top: 26px; display: flex; flex-wrap: wrap; gap: 18px;
+    font-size: 15px; color: var(--muted); font-weight: 500;
+  }
+  .meta span { display: inline-flex; align-items: center; gap: 8px; }
+  .meta svg { width: 18px; height: 18px; color: var(--blue-dark); }
+
+  /* Cuerpo */
+  .content { max-width: 880px; margin: 0 auto; padding: 48px 24px 24px; }
+  .toc {
+    background: var(--blue-soft); border: 1px solid var(--blue-line);
+    border-radius: var(--radius); padding: 24px 28px; margin-bottom: 48px;
+  }
+  .toc h2 { margin: 0 0 12px; font-size: 18px; color: var(--navy); }
+  .toc ol { margin: 0; padding-left: 22px; columns: 2; column-gap: 32px; }
+  .toc li { margin-bottom: 6px; break-inside: avoid; font-size: 15px; }
+  .toc a { color: var(--ink); text-decoration: none; }
+  .toc a:hover { color: var(--blue); text-decoration: underline; }
+
+  article h2 {
+    color: var(--navy); font-size: clamp(22px, 3vw, 28px); line-height: 1.3;
+    margin: 56px 0 16px; scroll-margin-top: 90px; font-weight: 800;
+  }
+  article h2 .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 36px; height: 36px; margin-right: 10px; border-radius: 10px;
+    background: var(--blue-strong); color: var(--white); font-size: 17px; vertical-align: 3px;
+  }
+  article p, article li { font-size: 17px; }
+  article ul, article ol { padding-left: 24px; }
+  article li { margin-bottom: 8px; }
+  article strong { color: var(--ink); }
+
+  .table-wrap {
+    overflow-x: auto; margin: 24px 0; border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 15.5px; line-height: 1.55; }
+  thead th {
+    background: var(--navy); color: var(--white); text-align: left;
+    padding: 14px 16px; font-weight: 600;
+  }
+  tbody td { padding: 13px 16px; border-top: 1px solid var(--line); vertical-align: top; }
+  tbody tr:nth-child(even) td { background: #F8FAFF; }
+  tbody td:first-child { font-weight: 600; color: var(--navy); }
+
+  .tip {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: var(--blue-soft); border-left: 4px solid var(--blue-strong);
+    border-radius: 0 var(--radius) var(--radius) 0; padding: 18px 20px; margin: 24px 0;
+  }
+  .tip svg { flex: 0 0 24px; width: 24px; height: 24px; color: var(--blue-strong); margin-top: 2px; }
+  .tip p { margin: 0; font-size: 16.5px; }
+
+  .note { font-size: 15px !important; color: var(--muted); font-style: italic; }
+
+  /* Llamado a la acción */
+  .cta {
+    margin: 64px 0 40px; padding: 40px; border-radius: 20px; color: var(--white);
+    background: linear-gradient(120deg, var(--blue-strong) 0%, var(--blue-dark) 100%);
+  }
+  .cta h2 { color: var(--white); margin: 0 0 14px; font-size: 28px; }
+  .cta p { margin: 0 0 24px; font-size: 17px; color: #E6EDFD; }
+  .cta .badge-iso {
+    display: inline-flex; align-items: center; gap: 10px; margin-bottom: 24px;
+    font-weight: 600; font-size: 15px; color: var(--white);
+  }
+  .cta .badge-iso svg { width: 26px; height: 26px; }
+  .cta .btn { background: #60A5FA; color: var(--white); padding: 14px 28px; border-radius: 999px; font-size: 17px; }
+  .cta .btn:hover { background: #3B82F6; }
+
+  .sources { border-top: 1px solid var(--line); padding-top: 24px; margin-top: 24px; }
+  .sources h2 { font-size: 18px; margin: 0 0 10px; color: var(--navy); }
+  .sources li { font-size: 15px; }
+
+  /* Pie de página */
+  .site-footer { background: var(--navy); color: #DCE6FB; margin-top: 64px; }
+  .footer-inner {
+    max-width: 1200px; margin: 0 auto; padding: 40px 24px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; align-items: center;
+  }
+  .footer-inner img { height: 34px; width: auto; }
+  .footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
+  .footer-links a { color: #DCE6FB; text-decoration: none; font-size: 15px; }
+  .footer-links a:hover { color: var(--white); text-decoration: underline; }
+  .copy { width: 100%; font-size: 14px; color: #A9BCEB; border-top: 1px solid rgba(255,255,255,.15); padding-top: 18px; }
+
+  @media (max-width: 900px) {
+    .main-nav { display: none; }
+  }
+  @media (max-width: 640px) {
+    .header-actions .btn-secondary { display: none; }
+    .toc ol { columns: 1; }
+    .hero-inner { padding: 48px 20px 40px; }
+    .content { padding: 36px 20px 16px; }
+    .cta { padding: 28px 22px; }
+    article p, article li { font-size: 16.5px; }
+  }
+
+  .related { margin: 48px 0 0; }
+  .related h2 { font-size: 22px; margin: 0 0 18px; color: var(--navy); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; }
+  .card {
+    display: flex; flex-direction: column; gap: 10px; padding: 22px;
+    border: 1px solid var(--blue-line); border-radius: var(--radius);
+    background: var(--white); text-decoration: none; color: var(--ink);
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .card:hover { border-color: var(--blue-strong); box-shadow: 0 6px 20px rgba(29,78,216,.10); }
+  .card .cover { width: calc(100% + 44px); max-width: none; height: auto; margin: -22px -22px 6px; border-radius: var(--radius) var(--radius) 0 0; }
+  .card { overflow: hidden; }
+  .card .tag { font-size: 12.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--green-text); }
+  .card h3 { margin: 0; font-size: 17px; line-height: 1.4; color: var(--navy); }
+  .card p { margin: 0; font-size: 15px; color: var(--muted); line-height: 1.55; }
+  .card .more { margin-top: auto; font-size: 14.5px; font-weight: 600; color: var(--blue-strong); }
+  .index-hero .hero-inner { max-width: 1100px; }
+  .index-content { max-width: 1100px; }
+  .index-content .cards { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+  article blockquote { margin: 0; padding: 0; border: 0; }
+
+  .related { margin: 48px 0 0; }
+  .related h2 { font-size: 22px; margin: 0 0 18px; color: var(--navy); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; }
+  .card {
+    display: flex; flex-direction: column; gap: 10px; padding: 22px;
+    border: 1px solid var(--blue-line); border-radius: var(--radius);
+    background: var(--white); text-decoration: none; color: var(--ink);
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .card:hover { border-color: var(--blue-strong); box-shadow: 0 6px 20px rgba(29,78,216,.10); }
+  .card .cover { width: calc(100% + 44px); max-width: none; height: auto; margin: -22px -22px 6px; border-radius: var(--radius) var(--radius) 0 0; }
+  .card { overflow: hidden; }
+  .card .tag { font-size: 12.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--green-text); }
+  .card h3 { margin: 0; font-size: 17px; line-height: 1.4; color: var(--navy); }
+  .card p { margin: 0; font-size: 15px; color: var(--muted); line-height: 1.55; }
+  .card .more { margin-top: auto; font-size: 14.5px; font-weight: 600; color: var(--blue-strong); }
+  .index-hero .hero-inner { max-width: 1100px; }
+  .index-content { max-width: 1100px; }
+  .index-content .cards { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+  article blockquote { margin: 0; padding: 0; border: 0; }
+
+  /* Diagramas */
+  .diagram {
+    margin: 28px 0; padding: 24px; border: 1px solid var(--blue-line);
+    border-radius: var(--radius); background: #F8FAFF;
+  }
+  .diagram figcaption { margin: 0 0 18px; font-weight: 700; color: var(--navy); font-size: 16px; }
+  .flow { display: flex; align-items: stretch; gap: 0; }
+  .diagram .step {
+    flex: 1 1 0; min-width: 0; background: var(--white); border: 1px solid var(--blue-line);
+    border-radius: 12px; padding: 14px 14px 16px;
+  }
+  .step .n {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 26px; height: 26px; border-radius: 50%; margin-bottom: 8px;
+    background: var(--blue-strong); color: var(--white); font-size: 13px; font-weight: 700;
+  }
+  .step strong { display: block; font-size: 15px; line-height: 1.3; color: var(--navy); margin-bottom: 4px; }
+  .step span.d { display: block; font-size: 13.5px; line-height: 1.45; color: var(--muted); }
+  .arrow { flex: 0 0 26px; display: flex; align-items: center; justify-content: center; color: var(--blue-strong); }
+  .arrow svg { width: 18px; height: 18px; }
+  .diagram .dnote { margin: 16px 0 0; font-size: 14.5px; color: var(--muted); }
+  .hub { display: grid; grid-template-columns: 1fr 40px 1fr; align-items: center; }
+  .hub .hub-sources { display: flex; flex-direction: column; gap: 10px; }
+  .hub .hub-sources .step { padding: 12px 14px; }
+  .hub .center {
+    background: var(--blue-strong); color: var(--white); border-radius: 14px; padding: 22px;
+  }
+  .diagram .hub .center strong { color: var(--white); display: block; font-size: 18px; margin-bottom: 6px; }
+  .hub .center span { font-size: 14.5px; color: #E6EDFD; line-height: 1.5; }
+  @media (max-width: 760px) {
+    .flow { flex-direction: column; }
+    .arrow { flex-basis: 24px; transform: rotate(90deg); }
+    .hub { grid-template-columns: 1fr; }
+    .hub .arrow { transform: rotate(90deg); padding: 6px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="https://medinetapp.com/" aria-label="Medinet, inicio">
+      <img src="https://cdn.grapesjs.com/workspaces/cmhxptjkg1vmqhtj9atld96o3/assets/e4b04e76-b7e1-4c9e-aca3-fbc78c1787a3__logo-medinet.png" alt="Medinet">
+    </a>
+    <nav class="main-nav" aria-label="Principal">
+      <a href="/soluciones/fichas-clinicas">Soluciones</a>
+      <a href="/especialidades/software-gestion-centro-medico">Especialidades</a>
+      <a href="/gestion-pabellon-quirurgico/tabla-quirurgica">Cirugías</a>
+      <a href="/blog/">Blog</a>
+      <a href="/empresa/nosotros">Empresa</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn" href="https://meetings.hubspot.com/anggelo-latin/demo-medinet">Agenda una demo</a>
+      <a class="btn btn-secondary" href="/contacto">Contáctanos</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <span class="badge">Integraciones</span>
+    <h1>LIS y RIS: qué son y cómo se conectan con el HIS de una clínica</h1>
+    <p class="lead">Una orden de examen que se escribe dos veces, un resultado que llega en PDF por correo o un informe de radiología que nadie encuentra en la ficha son señales de que el laboratorio, la imagenología y el sistema clínico no están conectados.</p>
+    <div class="meta">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>24 de noviembre de 2026</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>7 minutos de lectura</span>
+    </div>
+  </div>
+</section>
+
+<main class="content">
+  <nav class="toc" aria-label="Contenido">
+    <h2>En este artículo</h2>
+    <ol><li><a href="#que-es-un-lis">¿Qué es un LIS?</a></li><li><a href="#que-es-un-ris-y-en-que">¿Qué es un RIS y en qué se diferencia de un PACS?</a></li><li><a href="#como-deberia-funcionar-la-integracion-con-el">¿Cómo debería funcionar la integración con el HIS?</a></li><li><a href="#con-que-estandares-se-conectan-estos-sistemas">¿Con qué estándares se conectan estos sistemas?</a></li><li><a href="#que-gana-la-clinica-al-integrarlos">¿Qué gana la clínica al integrarlos?</a></li><li><a href="#que-preguntar-al-proveedor-del-his">¿Qué preguntar al proveedor del HIS?</a></li></ol>
+  </nav>
+
+  <article>
+<h2 id="que-es-un-lis">¿Qué es un LIS?</h2>
+<p>Un <strong>LIS</strong> (<em>Laboratory Information System</em>, o sistema de información de laboratorio) es el software que gestiona el trabajo del laboratorio clínico: recibe las órdenes de exámenes, identifica las muestras, se conecta con los equipos analizadores, permite validar los resultados y los entrega al médico.</p>
+<p>Su foco es la trazabilidad de la muestra: saber en todo momento de qué paciente es, en qué etapa está y quién validó el resultado.</p>
+<h2 id="que-es-un-ris-y-en-que">¿Qué es un RIS y en qué se diferencia de un PACS?</h2>
+<p>Un <strong>RIS</strong> (<em>Radiology Information System</em>, o sistema de información radiológica) gestiona el flujo de trabajo de imagenología: agenda de exámenes, recepción del paciente, lista de trabajo de cada equipo, dictado e informe del radiólogo.</p>
+<p>Las imágenes mismas no se guardan en el RIS, sino en un <strong>PACS</strong> (<em>Picture Archiving and Communication System</em>), que almacena y muestra las imágenes en formato <strong>DICOM</strong>, el estándar internacional de imágenes médicas.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Sistema</th>
+<th>Qué gestiona</th>
+<th>Quién lo usa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HIS</td>
+<td>Toda la operación de la clínica: agenda, ficha, pabellón, camas, cobranza</td>
+<td>Médicos, enfermería, admisión, finanzas</td>
+</tr>
+<tr>
+<td>LIS</td>
+<td>Órdenes, muestras, equipos y resultados de laboratorio</td>
+<td>Tecnólogos médicos y laboratorio</td>
+</tr>
+<tr>
+<td>RIS</td>
+<td>Agenda, flujo e informes de imagenología</td>
+<td>Radiólogos, tecnólogos y recepción de imágenes</td>
+</tr>
+<tr>
+<td>PACS</td>
+<td>Almacenamiento y visualización de imágenes DICOM</td>
+<td>Radiólogos y médicos tratantes</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="como-deberia-funcionar-la-integracion-con-el">¿Cómo debería funcionar la integración con el HIS?</h2>
+<p>Cuando los sistemas están integrados, la información viaja sola entre ellos y nadie vuelve a digitarla:</p>
+<figure class="diagram"><figcaption>Recorrido de un examen con los sistemas integrados</figcaption><div class="flow"><div class="step"><span class="n">1</span><strong>Orden en el HIS</strong><span class="d">El médico indica el examen desde la ficha del paciente.</span></div><div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><div class="step"><span class="n">2</span><strong>Recepción en LIS o RIS</strong><span class="d">La orden llega con los datos del paciente y el examen solicitado.</span></div><div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><div class="step"><span class="n">3</span><strong>Toma del examen</strong><span class="d">Se procesa la muestra o se adquiere la imagen en el equipo.</span></div><div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><div class="step"><span class="n">4</span><strong>Validación</strong><span class="d">El tecnólogo o el radiólogo valida el resultado o firma el informe.</span></div><div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><div class="step"><span class="n">5</span><strong>Resultado en la ficha</strong><span class="d">El resultado vuelve al HIS y queda en la ficha, junto al acceso a la imagen.</span></div></div><p class="dnote">El mismo recorrido debería generar el cargo en la cuenta del paciente, sin digitarlo de nuevo.</p></figure>
+<h2 id="con-que-estandares-se-conectan-estos-sistemas">¿Con qué estándares se conectan estos sistemas?</h2>
+<ul>
+<li><strong>HL7 versión 2:</strong> el estándar más usado en laboratorios e imagenología. Usa mensajes para enviar órdenes y devolver resultados.</li>
+<li><strong>HL7 FHIR:</strong> la versión moderna del estándar, basada en servicios web. Es la que usa el MINSAL en sus guías de interoperabilidad.</li>
+<li><strong>DICOM:</strong> el estándar para las imágenes médicas y para la lista de trabajo de los equipos de imagenología.</li>
+</ul>
+<p>Un HIS que trabaja con estos estándares puede integrarse con distintos sistemas de laboratorio e imagenología sin desarrollos a la medida para cada uno.</p>
+<h2 id="que-gana-la-clinica-al-integrarlos">¿Qué gana la clínica al integrarlos?</h2>
+<ul>
+<li><strong>Menos errores de identificación:</strong> el paciente y el examen viajan con la orden, sin transcripciones.</li>
+<li><strong>Resultados más rápidos:</strong> el médico los ve en la ficha apenas se validan.</li>
+<li><strong>Menos exámenes perdidos o repetidos:</strong> todo queda registrado y trazable.</li>
+<li><strong>Cobro completo:</strong> cada examen realizado genera su cargo en la cuenta del paciente.</li>
+<li><strong>Mejor experiencia del paciente:</strong> no tiene que llevar resultados impresos de un lugar a otro.</li>
+</ul>
+<h2 id="que-preguntar-al-proveedor-del-his">¿Qué preguntar al proveedor del HIS?</h2>
+<ol>
+<li>¿Tiene integraciones con laboratorio e imagenología ya funcionando en otras clínicas?</li>
+<li>¿Usa HL7 versión 2, HL7 FHIR y DICOM?</li>
+<li>¿Las órdenes salen desde la ficha y los resultados vuelven a ella de forma automática?</li>
+<li>¿El examen realizado genera su cargo en la cuenta del paciente?</li>
+<li>¿Quién se hace cargo de la integración: el proveedor del HIS, el del LIS o RIS, o la clínica?</li>
+<li>¿La integración tiene un costo adicional?</li>
+</ol>
+<p>Si estás evaluando un sistema completo, revisa también <a href="/blog/como-elegir-his-clinica-pabellon-hospitalizacion">Cómo elegir un HIS para una clínica con pabellón y hospitalización</a>.</p>
+
+    <section class="cta" aria-labelledby="cta-title">
+      <h2 id="cta-title">¿Tu clínica está evaluando un HIS?</h2>
+      <p>Medinet es un HIS diseñado para clínicas con pabellón, hospitalización y urgencia en Chile y Perú: agenda, ficha clínica, gestión de pabellón y camas, farmacia, cobranza y reportes en un solo sistema. Agenda una demo y revisemos juntos un caso real de tu clínica.</p>
+      <div class="badge-iso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>Seguridad certificada ISO 27001</div>
+      <a class="btn" href="https://meetings.hubspot.com/anggelo-latin/demo-medinet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Agendar una demo</a>
+    </section>
+
+    
+  </article>
+
+  <section class="related" aria-labelledby="rel-title">
+    <h2 id="rel-title">Artículos relacionados</h2>
+    <div class="cards">
+      <a class="card" href="/blog/interoperabilidad-fichas-clinicas-hl7-fhir-chile">
+        <img class="cover" src="/assets/blog/interoperabilidad-fichas-clinicas-hl7-fhir-chile-portada.jpg" alt="" loading="lazy" width="1200" height="630">
+        <span class="tag">Normativa Chile</span>
+        <h3>Interoperabilidad de fichas clínicas en Chile: qué cambia con la Ley 21.668 y qué es HL7 FHIR</h3>
+        <p>Qué exige la Ley 21.668 sobre interoperabilidad de fichas clínicas, qué es el estándar HL7 FHIR que usa el MINSAL y cómo saber si el software de tu clínica está preparado.</p>
+        <span class="more">Leer artículo →</span>
+      </a>
+      <a class="card" href="/blog/como-elegir-his-clinica-pabellon-hospitalizacion">
+        <img class="cover" src="/assets/blog/como-elegir-his-clinica-pabellon-hospitalizacion-portada.jpg" alt="" loading="lazy" width="1200" height="630">
+        <span class="tag">Guía para clínicas</span>
+        <h3>Cómo elegir un HIS para una clínica con pabellón y hospitalización: 10 preguntas frecuentes en Chile y Perú</h3>
+        <p>Las 10 preguntas que se hacen gerentes, directores médicos y jefes de TI antes de elegir un HIS en Chile y Perú.</p>
+        <span class="more">Leer artículo →</span>
+      </a>
+      <a class="card" href="/blog/indicadores-gestion-pabellon-quirurgico">
+        <img class="cover" src="/assets/blog/indicadores-gestion-pabellon-quirurgico-portada.jpg" alt="" loading="lazy" width="1200" height="630">
+        <span class="tag">Gestión de pabellón</span>
+        <h3>Indicadores de pabellón quirúrgico: cómo medir y mejorar la productividad de la tabla quirúrgica</h3>
+        <p>Los indicadores clave para gestionar un pabellón quirúrgico (utilización, puntualidad, suspensiones y tiempos de recambio), cómo calcularlos y qué hacer con ellos.</p>
+        <span class="more">Leer artículo →</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <img src="https://cdn.grapesjs.com/workspaces/cmhy77jff22nehtj95eqhyyjw/assets/d05e7e45-764c-442a-9686-ba009ba3e9fe__logo-blanco-medinet.png" alt="Medinet">
+    <div class="footer-links">
+      <a href="/blog/">Blog</a>
+      <a href="/empresa/nosotros">Sobre Medinet</a>
+      <a href="/politica-de-alcance-y-calidad">Política de Calidad</a>
+      <a href="/contacto">Contacto</a>
+      <a href="mailto:contacto@medinetapp.com">contacto@medinetapp.com</a>
+      <a href="https://www.linkedin.com/company/medinetapp" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.instagram.com/medinetapp/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+    <p class="copy">© 2026 Medinet. Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+</body>
+</html>
