@@ -24,6 +24,10 @@ Medinet reúne en una sola plataforma agenda médica, admisión, ficha clínica 
 - [Ley 21.719 de datos personales y clínicas](https://medinetapp.com/blog/ley-21719-datos-personales-clinicas)
 - [Cómo cambiar de sistema clínico sin detener la clínica](https://medinetapp.com/blog/cambiar-sistema-clinico-migracion-datos)
 - [Cómo preparar una licitación para un HIS](https://medinetapp.com/blog/licitacion-compra-his-clinica)
+- [LIS y RIS: qué son y cómo se conectan con el HIS](https://medinetapp.com/blog/lis-ris-integracion-his-laboratorio-imagenes): sistemas de laboratorio e imágenes y su integración con el sistema hospitalario.
+- [Cómo lograr que el equipo de la clínica adopte un nuevo sistema](https://medinetapp.com/blog/gestion-del-cambio-implementacion-his): gestión del cambio en la implementación de un HIS.
+- [Dashboards e inteligencia artificial en el HIS](https://medinetapp.com/blog/dashboards-inteligencia-artificial-his-clinicas): métricas de gestión, bot de atención a pacientes y cómo lo aplica Medinet.
+- [Los datos de tus pacientes y tu proveedor de software](https://medinetapp.com/blog/datos-pacientes-que-exigir-proveedor-software-clinico): qué exigirle al proveedor y qué dicen la Ley 20.584 y la Ley 21.719.
 
 ## Empresa
 
