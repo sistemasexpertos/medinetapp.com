@@ -921,12 +921,10 @@
 
     <main id="content" role="main">
 <style>
-  .cie-wrap{max-width:1040px;margin:0 auto;padding:48px 20px 24px;font-family:inherit;color:#14213d}
+  .cie-wrap{max-width:1040px;margin:0 auto;padding:22px 20px 24px;font-family:inherit;color:#14213d}
   .cie-wrap h1{font-size:2.2rem;font-weight:700;margin-bottom:.4rem}
   .cie-sub{color:#5b6475;font-size:1.05rem;margin-bottom:1.6rem}
   .cie-search{position:relative}
-  .cie-search input{font-size:1.1rem;padding:14px 16px;border:2px solid #d6dbe3;border-radius:10px;width:100%}
-  .cie-search input:focus{outline:none;border-color:#295299}
   .cie-chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
   .cie-chips span{font-size:.85rem;color:#5b6475;margin-right:4px;align-self:center}
   .cie-chip{border:1px solid #d6dbe3;background:#fff;border-radius:999px;padding:5px 12px;font-size:.88rem;color:#14213d;cursor:pointer}
@@ -957,29 +955,56 @@
   .cie-read li a:hover{border-color:#295299}
   .cie-read small{display:block;color:#295299;font-weight:600;margin-bottom:4px}
   @media(max-width:800px){.cie-info{grid-template-columns:1fr}.cie-read ul{grid-template-columns:1fr}.cie-cta{padding:22px}}
+
+  .cie-hero{background:#295299;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:22px 22px;padding:56px 20px 44px}
+  .cie-hero-in{max-width:1040px;margin:0 auto}
+  .cie-kicker{color:#bcd0f2;font-weight:600;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;margin:0 0 10px}
+  .cie-hero h1{color:#fff;font-size:2.5rem;font-weight:700;margin:0 0 8px}
+  .cie-hero .cie-sub{color:#dbe5f7;font-size:1.1rem;margin:0 0 24px}
+  .cie-search{display:flex;align-items:center;background:#fff;border-radius:14px;box-shadow:0 12px 30px rgba(10,25,60,.28);padding:6px 6px 6px 18px}
+  .cie-search-ico{width:24px;height:24px;color:#295299;flex:0 0 auto}
+  .cie-search input{flex:1;border:0;font-size:1.2rem;padding:14px 14px;min-width:0;background:transparent;color:#14213d}
+  .cie-search input:focus{outline:none}
+  .cie-search:focus-within{box-shadow:0 0 0 4px rgba(255,255,255,.45),0 12px 30px rgba(10,25,60,.28)}
+  .cie-search-btn{background:#14213d;color:#fff;border:0;border-radius:10px;font-weight:700;font-size:1rem;padding:14px 26px;cursor:pointer}
+  .cie-search-btn:hover{background:#0b1530}
+  .cie-hero .cie-chips{margin:18px 0 0}
+  .cie-hero .cie-chips span{color:#dbe5f7}
+  .cie-hero .cie-chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#fff}
+  .cie-hero .cie-chip:hover{background:#fff;color:#295299;border-color:#fff}
+  .cie-wrap{padding-top:22px}
+  #results-container{min-height:8px}
+  @media(max-width:600px){.cie-hero{padding:36px 16px 30px}.cie-hero h1{font-size:1.8rem}.cie-search-btn{padding:12px 16px}.cie-search input{font-size:1.05rem}}
 </style>
 
-<div class="cie-wrap">
-  <h1>Buscador de códigos CIE-10</h1>
-  <p class="cie-sub">Busca por código (por ejemplo, J45.9) o por diagnóstico (por ejemplo, asma). Gratis y sin registro.</p>
+<section class="cie-hero">
+  <div class="cie-hero-in">
+    <p class="cie-kicker">Herramienta gratuita · Medinet</p>
+    <h1>Buscador de códigos CIE-10</h1>
+    <p class="cie-sub">Encuentra cualquier diagnóstico por código o por nombre, con o sin tildes. Sin registro.</p>
 
-  <form id="search-form" class="cie-search" role="search">
-    <label for="search-input" class="visually-hidden">Buscar código o diagnóstico CIE-10</label>
-    <input type="text" id="search-input" placeholder="Escribe un código o un diagnóstico" autocomplete="off">
-  </form>
+    <form id="search-form" class="cie-search" role="search">
+      <label for="search-input" class="visually-hidden">Buscar código o diagnóstico CIE-10</label>
+      <svg class="cie-search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.5" y2="16.5"></line></svg>
+      <input type="text" id="search-input" placeholder="Ej.: J45.9 o asma" autocomplete="off">
+      <button type="submit" class="cie-search-btn">Buscar</button>
+    </form>
 
-  <div class="cie-chips" aria-label="Búsquedas frecuentes">
-    <span>Búsquedas frecuentes:</span>
-    <button type="button" class="cie-chip" data-q="I10">Hipertensión</button>
-    <button type="button" class="cie-chip" data-q="E11.9">Diabetes tipo 2</button>
-    <button type="button" class="cie-chip" data-q="J45.9">Asma</button>
-    <button type="button" class="cie-chip" data-q="F41.1">Ansiedad</button>
-    <button type="button" class="cie-chip" data-q="F32.9">Depresión</button>
-    <button type="button" class="cie-chip" data-q="M54.5">Lumbago</button>
-    <button type="button" class="cie-chip" data-q="N39.0">Infección urinaria</button>
-    <button type="button" class="cie-chip" data-q="H25.9">Catarata</button>
+    <div class="cie-chips" aria-label="Búsquedas frecuentes">
+      <span>Más buscados:</span>
+      <button type="button" class="cie-chip" data-q="I10">Hipertensión</button>
+      <button type="button" class="cie-chip" data-q="E11.9">Diabetes tipo 2</button>
+      <button type="button" class="cie-chip" data-q="J45.9">Asma</button>
+      <button type="button" class="cie-chip" data-q="F41.1">Ansiedad</button>
+      <button type="button" class="cie-chip" data-q="F32.9">Depresión</button>
+      <button type="button" class="cie-chip" data-q="M54.5">Lumbago</button>
+      <button type="button" class="cie-chip" data-q="N39.0">Infección urinaria</button>
+      <button type="button" class="cie-chip" data-q="H25.9">Catarata</button>
+    </div>
   </div>
+</section>
 
+<div class="cie-wrap">
   <p class="cie-mini">¿Trabajas en una clínica con pabellón u hospitalización? <a href="./reunion" id="cie-mini-demo">Conoce Medinet, el sistema donde el CIE-10 va integrado en la ficha →</a></p>
   <div id="results-count" class="cie-count" aria-live="polite"></div>
   <div id="results-container"></div>
@@ -1083,6 +1108,9 @@
           </li>
           <li id="ilwzdq">
             <a href="./soluciones/reportes" class="footer-link" id="if1s1e">Reportes</a>
+          </li>
+          <li>
+            <a href="/buscador-cie-10" class="footer-link">Buscador CIE-10 gratis</a>
           </li>
         </ul>
       </div>
