@@ -956,7 +956,7 @@
   .cie-read small{display:block;color:#295299;font-weight:600;margin-bottom:4px}
   @media(max-width:800px){.cie-info{grid-template-columns:1fr}.cie-read ul{grid-template-columns:1fr}.cie-cta{padding:22px}}
 
-  .cie-hero{background:#295299;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:22px 22px;padding:56px 20px 44px}
+  .cie-hero{background:#295299;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:22px 22px;padding:150px 20px 48px}
   .cie-hero-in{max-width:1040px;margin:0 auto}
   .cie-kicker{color:#bcd0f2;font-weight:600;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;margin:0 0 10px}
   .cie-hero h1{color:#fff;font-size:2.5rem;font-weight:700;margin:0 0 8px}
@@ -974,7 +974,7 @@
   .cie-hero .cie-chip:hover{background:#fff;color:#295299;border-color:#fff}
   .cie-wrap{padding-top:22px}
   #results-container{min-height:8px}
-  @media(max-width:600px){.cie-hero{padding:36px 16px 30px}.cie-hero h1{font-size:1.8rem}.cie-search-btn{padding:12px 16px}.cie-search input{font-size:1.05rem}}
+  @media(max-width:600px){.cie-hero{padding:130px 16px 32px}.cie-hero h1{font-size:1.8rem}.cie-search-btn{padding:12px 16px}.cie-search input{font-size:1.05rem}}
 </style>
 
 <section class="cie-hero">
@@ -1371,70 +1371,76 @@
 
 <script>
   let cie10Data = [];
-  const MAX_RESULTS = 100;
-  const norm = s => (s || '').toString().normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const MAX_RESULTS = 60;
+  const norm = s => (s || '').toString().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  const words = s => ' ' + norm(s).replace(/[^a-z0-9]+/g, ' ').trim() + ' ';
+  const sentence = s => { s = (s || '').toLowerCase(); return s.charAt(0).toUpperCase() + s.slice(1); };
 
-  // Cargar CSV desde assets/data/ (mismo archivo de siempre)
+  // Cargar CSV desde assets/data/ (mismo archivo de siempre) y agrupar por código
   Papa.parse('./assets/data/cie-10.csv', {
     download: true,
     header: true,
     complete: function(results) {
-      cie10Data = results.data
-        .filter(row => row.nomdiag_codigo_cie10 || row.diag_cod_cie10)
-        .map(row => ({
-          code: row.diag_cod_cie10 || row.nomdiag_codigo_cie10,
-          code2: row.nomdiag_codigo_cie10 || '',
-          desc: row.nomdiag_desc || row.diag_desc,
-          desc2: row.diag_desc || '',
-          key: norm([row.diag_cod_cie10, row.nomdiag_codigo_cie10, row.nomdiag_desc, row.diag_desc].join(' '))
-        }));
+      const byCode = new Map();
+      results.data.forEach(row => {
+        const code = row.diag_cod_cie10 || row.nomdiag_codigo_cie10;
+        if (!code) return;
+        if (!byCode.has(code)) byCode.set(code, { code, official: row.diag_desc || row.nomdiag_desc || '', terms: [] });
+        const t = (row.nomdiag_desc || '').trim();
+        if (t) byCode.get(code).terms.push({ text: t, w: words(t), len: norm(t).length });
+      });
+      cie10Data = Array.from(byCode.values()).map(e => ({
+        ...e, nCode: norm(e.code), nCode2: norm(e.code).replace(/[.\-x]/g, ''), wOfficial: words(e.official)
+      }));
+      cie10Data.sort((x, y) => x.code.localeCompare(y.code));
       const q = new URLSearchParams(location.search).get('q');
       if (q) { document.getElementById('search-input').value = q; buscarCie10(); }
     }
   });
 
-  document.getElementById('search-form').addEventListener('submit', function(e) {
-    e.preventDefault();
-    buscarCie10();
-  });
+  document.getElementById('search-form').addEventListener('submit', function(e) { e.preventDefault(); buscarCie10(); });
   document.getElementById('search-input').addEventListener('input', buscarCie10);
   document.querySelectorAll('.cie-chip').forEach(btn => btn.addEventListener('click', () => {
-    document.getElementById('search-input').value = btn.dataset.q;
-    buscarCie10();
+    document.getElementById('search-input').value = btn.dataset.q; buscarCie10();
   }));
 
   function esc(s){ return (s||'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 
   function buscarCie10() {
-    const raw = document.getElementById('search-input').value.trim();
-    const query = norm(raw);
+    const query = norm(document.getElementById('search-input').value);
     const container = document.getElementById('results-container');
     const count = document.getElementById('results-count');
     container.innerHTML = ''; count.textContent = '';
     if (!query || cie10Data.length === 0) return;
-
     const terms = query.split(/\s+/);
-    const results = cie10Data.filter(r => terms.every(t => r.key.includes(t)));
-    // Primero los códigos que empiezan con lo buscado
-    results.sort((a, b) => (norm(b.code).startsWith(query) - norm(a.code).startsWith(query)));
+    const qCode = query.replace(/[.\-x\s]/g, '');
+    const qWords = words(query).trim().split(' ').filter(Boolean);
+    const hasAll = w => qWords.every(t => w.includes(' ' + t));
 
-    if (results.length === 0) {
-      count.textContent = 'No se encontraron resultados. Prueba con otra palabra o con el código.';
-      return;
+    const results = [];
+    for (const e of cie10Data) {
+      const codeHit = e.nCode.startsWith(query) || (qCode.length >= 2 && e.nCode2.startsWith(qCode));
+      const officialHit = hasAll(e.wOfficial);
+      let score = 0;
+      if (!codeHit && !officialHit) { for (const t of e.terms) if (hasAll(t.w)) score = Math.max(score, query.length / t.len); }
+      if (codeHit || officialHit || score >= 0.25) results.push({ e, rank: codeHit ? 0 : officialHit ? 1 : 2, score });
     }
+    results.sort((a, b) => a.rank - b.rank || b.score - a.score || a.e.code.localeCompare(b.e.code));
+
+    if (results.length === 0) { count.textContent = 'No se encontraron resultados. Prueba con otra palabra o con el código.'; return; }
     count.textContent = results.length > MAX_RESULTS
-      ? `${results.length} resultados. Mostrando los primeros ${MAX_RESULTS}: agrega más palabras para afinar.`
-      : `${results.length} resultado${results.length === 1 ? '' : 's'}`;
+      ? `${results.length} códigos encontrados. Mostrando los primeros ${MAX_RESULTS}: agrega más palabras para afinar.`
+      : `${results.length} código${results.length === 1 ? '' : 's'} encontrado${results.length === 1 ? '' : 's'}`;
 
     const table = document.createElement('table');
     table.className = 'cie-table';
     table.innerHTML = `
-      <thead><tr><th scope="col">Código CIE-10</th><th scope="col">Descripción</th></tr></thead>
+      <thead><tr><th scope="col">Código CIE-10</th><th scope="col">Diagnóstico</th></tr></thead>
       <tbody>
         ${results.slice(0, MAX_RESULTS).map(r => `
           <tr>
-            <td><span class="cie-code">${esc(r.code)}</span><button type="button" class="cie-copy" data-code="${esc(r.code)}">Copiar</button></td>
-            <td>${esc(r.desc)}${r.desc2 && norm(r.desc2) !== norm(r.desc) ? `<br><small class="text-muted">${esc(r.desc2)}</small>` : ''}</td>
+            <td><span class="cie-code">${esc(r.e.code)}</span><button type="button" class="cie-copy" data-code="${esc(r.e.code)}">Copiar</button></td>
+            <td>${esc(sentence(r.e.official))}${r.rank === 2 ? `<br><small class="text-muted">Encontrado por un término relacionado</small>` : ''}</td>
           </tr>`).join('')}
       </tbody>`;
     container.appendChild(table);
@@ -1445,7 +1451,6 @@
     }));
   }
 
-  // Medición del botón de demo
   ['cie-cta-demo','cie-mini-demo'].forEach(id => document.getElementById(id).addEventListener('click', () => {
     window.dataLayer && window.dataLayer.push({event: 'cie10_cta_demo', origen: id});
   }));
