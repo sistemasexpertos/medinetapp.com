@@ -7,15 +7,15 @@
         <meta name="robots" content="index, follow">
 
         
-        <title>Buscador CIE-10: Encuentra Códigos y Descripciones Médicas Rápidamente</title>
-        <meta name="description" content="Explora nuestra herramienta de búsqueda CIE-10 para acceder fácilmente a códigos y descripciones de enfermedades. Ideal para profesionales de la salud.">
+        <title>Buscador CIE-10 gratis: códigos y diagnósticos | Medinet</title>
+        <meta name="description" content="Busca códigos CIE-10 por código o diagnóstico, con o sin tildes. Herramienta gratuita para profesionales de la salud en Chile y Perú.">
         <meta property="og:type" content="website" />
-        <meta property="og:title" content="Buscador CIE-10: Encuentra Códigos y Descripciones Médicas Rápidamente" />
-        <meta property="og:description" content="Explora nuestra herramienta de búsqueda CIE-10 para acceder fácilmente a códigos y descripciones de enfermedades. Ideal para profesionales de la salud." />
+        <meta property="og:title" content="Buscador CIE-10 gratis: códigos y diagnósticos | Medinet" />
+        <meta property="og:description" content="Busca códigos CIE-10 por código o diagnóstico, con o sin tildes. Herramienta gratuita para profesionales de la salud en Chile y Perú." />
         <meta property="og:image" content="./assets/svg/logos/favicon-medinet.png"/>
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
-        <meta property="og:url" content="https://medinetapp.com/" />
+        <meta property="og:url" content="https://medinetapp.com/buscador-cie-10" />
         <meta property="og:site_name" content="Medinet" />
         <meta property="fb:app_id" content="" />
         <meta name="author" content="Medinet">
@@ -920,19 +920,127 @@
 
 
     <main id="content" role="main">
-<div class="container py-5">
-  <h1 class="mb-4">Buscador de Códigos CIE-10</h1>
-  <form id="search-form">
-    <input type="text" id="search-input" class="form-control mb-4" placeholder="Escribe un código o descripción">
+<style>
+  .cie-wrap{max-width:1040px;margin:0 auto;padding:48px 20px 24px;font-family:inherit;color:#14213d}
+  .cie-wrap h1{font-size:2.2rem;font-weight:700;margin-bottom:.4rem}
+  .cie-sub{color:#5b6475;font-size:1.05rem;margin-bottom:1.6rem}
+  .cie-search{position:relative}
+  .cie-search input{font-size:1.1rem;padding:14px 16px;border:2px solid #d6dbe3;border-radius:10px;width:100%}
+  .cie-search input:focus{outline:none;border-color:#295299}
+  .cie-chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+  .cie-chips span{font-size:.85rem;color:#5b6475;margin-right:4px;align-self:center}
+  .cie-chip{border:1px solid #d6dbe3;background:#fff;border-radius:999px;padding:5px 12px;font-size:.88rem;color:#14213d;cursor:pointer}
+  .cie-chip:hover{border-color:#295299;color:#295299}
+  .cie-mini{font-size:.9rem;color:#5b6475;margin:6px 0 0}
+  .cie-mini a{color:#295299;font-weight:600;text-decoration:none}
+  .cie-count{font-size:.9rem;color:#5b6475;margin:14px 0 8px}
+  .cie-table{width:100%;border-collapse:collapse;font-size:.95rem}
+  .cie-table th{background:#f3f5f9;text-align:left;padding:10px 12px;border-bottom:2px solid #d6dbe3}
+  .cie-table td{padding:10px 12px;border-bottom:1px solid #e8ebf0;vertical-align:top}
+  .cie-code{font-weight:700;color:#295299;white-space:nowrap}
+  .cie-copy{border:1px solid #d6dbe3;background:#fff;border-radius:6px;padding:2px 8px;font-size:.8rem;cursor:pointer;margin-left:8px;color:#5b6475}
+  .cie-copy:hover{border-color:#295299;color:#295299}
+  .cie-cta{display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#14213d;color:#fff;border-radius:14px;padding:28px 32px;margin:36px 0}
+  .cie-cta h2{color:#fff;font-size:1.35rem;margin:0 0 6px}
+  .cie-cta p{margin:0;color:#c9d3e6;max-width:620px}
+  .cie-cta a{background:#fff;color:#14213d;font-weight:700;border-radius:8px;padding:12px 22px;text-decoration:none;white-space:nowrap}
+  .cie-cta a:hover{background:#e8eefb}
+  .cie-info{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin:40px 0}
+  .cie-info h2,.cie-faq h2,.cie-read h2{font-size:1.35rem;font-weight:700;margin-bottom:10px}
+  .cie-info p,.cie-faq p{color:#3d4657;line-height:1.6}
+  .cie-faq details{border-bottom:1px solid #e8ebf0;padding:14px 0}
+  .cie-faq summary{font-weight:600;cursor:pointer}
+  .cie-faq details p{margin:10px 0 0}
+  .cie-read{margin:40px 0 20px}
+  .cie-read ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .cie-read li a{display:block;border:1px solid #e8ebf0;border-radius:10px;padding:16px;color:#14213d;text-decoration:none;height:100%}
+  .cie-read li a:hover{border-color:#295299}
+  .cie-read small{display:block;color:#295299;font-weight:600;margin-bottom:4px}
+  @media(max-width:800px){.cie-info{grid-template-columns:1fr}.cie-read ul{grid-template-columns:1fr}.cie-cta{padding:22px}}
+</style>
+
+<div class="cie-wrap">
+  <h1>Buscador de códigos CIE-10</h1>
+  <p class="cie-sub">Busca por código (por ejemplo, J45.9) o por diagnóstico (por ejemplo, asma). Gratis y sin registro.</p>
+
+  <form id="search-form" class="cie-search" role="search">
+    <label for="search-input" class="visually-hidden">Buscar código o diagnóstico CIE-10</label>
+    <input type="text" id="search-input" placeholder="Escribe un código o un diagnóstico" autocomplete="off">
   </form>
+
+  <div class="cie-chips" aria-label="Búsquedas frecuentes">
+    <span>Búsquedas frecuentes:</span>
+    <button type="button" class="cie-chip" data-q="I10">Hipertensión</button>
+    <button type="button" class="cie-chip" data-q="E11.9">Diabetes tipo 2</button>
+    <button type="button" class="cie-chip" data-q="J45.9">Asma</button>
+    <button type="button" class="cie-chip" data-q="F41.1">Ansiedad</button>
+    <button type="button" class="cie-chip" data-q="F32.9">Depresión</button>
+    <button type="button" class="cie-chip" data-q="M54.5">Lumbago</button>
+    <button type="button" class="cie-chip" data-q="N39.0">Infección urinaria</button>
+    <button type="button" class="cie-chip" data-q="H25.9">Catarata</button>
+  </div>
+
+  <p class="cie-mini">¿Trabajas en una clínica con pabellón u hospitalización? <a href="./reunion" id="cie-mini-demo">Conoce Medinet, el sistema donde el CIE-10 va integrado en la ficha →</a></p>
+  <div id="results-count" class="cie-count" aria-live="polite"></div>
   <div id="results-container"></div>
+
+  <section class="cie-cta" aria-label="Medinet">
+    <div>
+      <h2>¿Tu clínica todavía busca los códigos aparte?</h2>
+      <p>En Medinet, el diagnóstico se registra con su código CIE-10 directamente en la ficha clínica. Además, agenda, pabellón, camas, cuenta médica y facturación trabajan en el mismo sistema.</p>
+    </div>
+    <a href="./reunion" id="cie-cta-demo">Agenda una demo</a>
+  </section>
+
+  <div class="cie-info">
+    <section>
+      <h2>¿Qué es el CIE-10?</h2>
+      <p>La CIE-10 es la Clasificación Internacional de Enfermedades, 10.ª revisión, de la Organización Mundial de la Salud. Asigna un código único a cada diagnóstico para que se registre de la misma forma en fichas clínicas, licencias médicas, estadísticas y cobros a aseguradoras.</p>
+    </section>
+    <section>
+      <h2>Cómo leer un código</h2>
+      <p>Cada código parte con una letra, que indica el capítulo (por ejemplo, J para enfermedades respiratorias), seguida de dos números que indican la categoría. El número después del punto precisa el diagnóstico: J45 es asma y J45.9 es asma no especificada.</p>
+    </section>
+  </div>
+
+  <section class="cie-faq">
+    <h2>Preguntas frecuentes</h2>
+    <details>
+      <summary>¿Se usa la CIE-10 en Chile y Perú?</summary>
+      <p>Sí. En Chile y en Perú la CIE-10 es la clasificación que se usa para registrar diagnósticos en establecimientos de salud, estadísticas y trámites como licencias médicas y cobros.</p>
+    </details>
+    <details>
+      <summary>¿Cuál es la diferencia entre la CIE-10 y la CIE-11?</summary>
+      <p>La CIE-11 es la versión más reciente de la OMS, vigente desde 2022, con una estructura de códigos distinta. Los países la están adoptando de forma gradual, por lo que la CIE-10 sigue siendo la más usada en la práctica clínica de la región.</p>
+    </details>
+    <details>
+      <summary>¿Cómo busco un diagnóstico si no sé el código?</summary>
+      <p>Escribe parte del nombre del diagnóstico, con o sin tildes, por ejemplo "gastritis" o "lumbago". El buscador muestra todos los códigos que coinciden.</p>
+    </details>
+    <details>
+      <summary>¿Por qué es importante codificar bien los diagnósticos?</summary>
+      <p>Un diagnóstico bien codificado facilita la continuidad de la atención, las estadísticas de la clínica y el cobro correcto a isapres, Fonasa o aseguradoras. Los errores de codificación suelen terminar en rechazos o cobros que no se hacen.</p>
+    </details>
+  </section>
+
+  <section class="cie-read">
+    <h2>Lecturas recomendadas</h2>
+    <ul>
+      <li><a href="./blog/interoperabilidad-fichas-clinicas-hl7-fhir-chile"><small>Ficha clínica</small>Interoperabilidad y HL7 FHIR en Chile</a></li>
+      <li><a href="./blog/cuenta-medica-cargos-no-cobrados-clinica"><small>Cuenta médica</small>Cuenta médica y cargos no cobrados</a></li>
+      <li><a href="./blog/historia-clinica-electronica-peru-requisitos"><small>Perú</small>Historia clínica electrónica en Perú: requisitos</a></li>
+    </ul>
+  </section>
 </div>
 
-
-
-
-
-
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+ {"@type":"Question","name":"¿Se usa la CIE-10 en Chile y Perú?","acceptedAnswer":{"@type":"Answer","text":"Sí. En Chile y en Perú la CIE-10 es la clasificación que se usa para registrar diagnósticos en establecimientos de salud, estadísticas y trámites como licencias médicas y cobros."}},
+ {"@type":"Question","name":"¿Cuál es la diferencia entre la CIE-10 y la CIE-11?","acceptedAnswer":{"@type":"Answer","text":"La CIE-11 es la versión más reciente de la OMS, vigente desde 2022, con una estructura de códigos distinta. Los países la están adoptando de forma gradual, por lo que la CIE-10 sigue siendo la más usada en la práctica clínica de la región."}},
+ {"@type":"Question","name":"¿Cómo busco un diagnóstico si no sé el código?","acceptedAnswer":{"@type":"Answer","text":"Escribe parte del nombre del diagnóstico, con o sin tildes. El buscador muestra todos los códigos que coinciden."}},
+ {"@type":"Question","name":"¿Por qué es importante codificar bien los diagnósticos?","acceptedAnswer":{"@type":"Answer","text":"Un diagnóstico bien codificado facilita la continuidad de la atención, las estadísticas de la clínica y el cobro correcto a isapres, Fonasa o aseguradoras."}}
+]}
+</script>
   </main>
 
           <footer id="ifooter" class="footer-mn gjs-section">
@@ -1235,63 +1343,84 @@
 
 <script>
   let cie10Data = [];
+  const MAX_RESULTS = 100;
+  const norm = s => (s || '').toString().normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
-  // Cargar CSV desde assets/data/
+  // Cargar CSV desde assets/data/ (mismo archivo de siempre)
   Papa.parse('./assets/data/cie-10.csv', {
     download: true,
     header: true,
     complete: function(results) {
-      cie10Data = results.data.filter(row => row.nomdiag_codigo_cie10 || row.diag_cod_cie10);
+      cie10Data = results.data
+        .filter(row => row.nomdiag_codigo_cie10 || row.diag_cod_cie10)
+        .map(row => ({
+          code: row.diag_cod_cie10 || row.nomdiag_codigo_cie10,
+          code2: row.nomdiag_codigo_cie10 || '',
+          desc: row.nomdiag_desc || row.diag_desc,
+          desc2: row.diag_desc || '',
+          key: norm([row.diag_cod_cie10, row.nomdiag_codigo_cie10, row.nomdiag_desc, row.diag_desc].join(' '))
+        }));
+      const q = new URLSearchParams(location.search).get('q');
+      if (q) { document.getElementById('search-input').value = q; buscarCie10(); }
     }
   });
 
-  // Buscar al escribir o presionar Enter
   document.getElementById('search-form').addEventListener('submit', function(e) {
     e.preventDefault();
     buscarCie10();
   });
-
   document.getElementById('search-input').addEventListener('input', buscarCie10);
+  document.querySelectorAll('.cie-chip').forEach(btn => btn.addEventListener('click', () => {
+    document.getElementById('search-input').value = btn.dataset.q;
+    buscarCie10();
+  }));
+
+  function esc(s){ return (s||'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 
   function buscarCie10() {
-    const query = document.getElementById('search-input').value.trim().toLowerCase();
+    const raw = document.getElementById('search-input').value.trim();
+    const query = norm(raw);
     const container = document.getElementById('results-container');
-    container.innerHTML = '';
-
+    const count = document.getElementById('results-count');
+    container.innerHTML = ''; count.textContent = '';
     if (!query || cie10Data.length === 0) return;
 
-    const results = cie10Data.filter(row =>
-      (row.nomdiag_codigo_cie10 && row.nomdiag_codigo_cie10.toLowerCase().includes(query)) ||
-      (row.diag_cod_cie10 && row.diag_cod_cie10.toLowerCase().includes(query)) ||
-      (row.nomdiag_desc && row.nomdiag_desc.toLowerCase().includes(query)) ||
-      (row.diag_desc && row.diag_desc.toLowerCase().includes(query))
-    );
+    const terms = query.split(/\s+/);
+    const results = cie10Data.filter(r => terms.every(t => r.key.includes(t)));
+    // Primero los códigos que empiezan con lo buscado
+    results.sort((a, b) => (norm(b.code).startsWith(query) - norm(a.code).startsWith(query)));
 
     if (results.length === 0) {
-      container.innerHTML = '<p class="text-muted">No se encontraron resultados.</p>';
+      count.textContent = 'No se encontraron resultados. Prueba con otra palabra o con el código.';
       return;
     }
+    count.textContent = results.length > MAX_RESULTS
+      ? `${results.length} resultados. Mostrando los primeros ${MAX_RESULTS}: agrega más palabras para afinar.`
+      : `${results.length} resultado${results.length === 1 ? '' : 's'}`;
 
     const table = document.createElement('table');
-    table.className = 'table table-bordered table-hover';
+    table.className = 'cie-table';
     table.innerHTML = `
-      <thead class="table-light">
-        <tr>
-          <th scope="col">Código CIE-10</th>
-          <th scope="col">Descripción</th>
-        </tr>
-      </thead>
+      <thead><tr><th scope="col">Código CIE-10</th><th scope="col">Descripción</th></tr></thead>
       <tbody>
-        ${results.map(r => `
+        ${results.slice(0, MAX_RESULTS).map(r => `
           <tr>
-            <td><strong>${r.nomdiag_codigo_cie10 || r.diag_cod_cie10}</strong></td>
-            <td>${r.nomdiag_desc || r.diag_desc}</td>
-          </tr>
-        `).join('')}
-      </tbody>
-    `;
+            <td><span class="cie-code">${esc(r.code)}</span><button type="button" class="cie-copy" data-code="${esc(r.code)}">Copiar</button></td>
+            <td>${esc(r.desc)}${r.desc2 && norm(r.desc2) !== norm(r.desc) ? `<br><small class="text-muted">${esc(r.desc2)}</small>` : ''}</td>
+          </tr>`).join('')}
+      </tbody>`;
     container.appendChild(table);
+    container.querySelectorAll('.cie-copy').forEach(b => b.addEventListener('click', () => {
+      navigator.clipboard && navigator.clipboard.writeText(b.dataset.code);
+      b.textContent = 'Copiado'; setTimeout(() => b.textContent = 'Copiar', 1500);
+      window.dataLayer && window.dataLayer.push({event: 'cie10_copiar_codigo', codigo: b.dataset.code});
+    }));
   }
+
+  // Medición del botón de demo
+  ['cie-cta-demo','cie-mini-demo'].forEach(id => document.getElementById(id).addEventListener('click', () => {
+    window.dataLayer && window.dataLayer.push({event: 'cie10_cta_demo', origen: id});
+  }));
 </script>
 <script id="i3bz2s">
   (function(){
