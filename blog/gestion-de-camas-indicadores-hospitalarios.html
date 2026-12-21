@@ -139,6 +139,16 @@
     background: linear-gradient(135deg, #F4F7FE 0%, #E3ECFD 55%, #CFDDFB 100%);
     border-bottom: 1px solid var(--blue-line);
   }
+
+  /* Foto de portada en la cabecera */
+  .hero-photo {
+    background:
+      linear-gradient(90deg, rgba(244,247,254,.97) 0%, rgba(238,243,253,.94) 48%, rgba(230,238,253,.78) 70%, rgba(227,236,253,.2) 100%),
+      var(--hero-img) right center / cover no-repeat;
+  }
+  @media (max-width: 900px) {
+    .hero-photo { background: linear-gradient(rgba(244,247,254,.9), rgba(236,242,253,.92)), var(--hero-img) center / cover no-repeat; }
+  }
   .hero-inner { max-width: 880px; margin: 0 auto; padding: 72px 24px 56px; }
   .badge {
     display: inline-block; padding: 6px 14px; border-radius: 999px;
@@ -349,7 +359,7 @@
   </div>
 </header>
 
-<section class="hero">
+<section class="hero hero-photo" style="--hero-img: url('/assets/blog/fotos/gestion-de-camas-indicadores-hospitalarios.jpg')">
   <div class="hero-inner">
     <span class="badge">Hospitalización</span>
     <h1>Gestión de camas hospitalarias: los 4 indicadores que toda clínica debería medir</h1>
