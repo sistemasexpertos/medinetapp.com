@@ -1146,7 +1146,7 @@
       <div class="ges-field"><label for="s-tipo">Tipo de establecimiento</label>
         <select id="s-tipo" data-sreq><option value="">Selecciona</option><option>Consulta particular</option><option>Centro médico ambulatorio</option><option>Clínica con pabellón y/u hospitalización</option><option>Hospital público</option><option>Otro</option></select></div>
       <div class="ges-field"><label for="s-prof">N.º de profesionales</label>
-        <select id="s-prof" data-sreq><option value="">Selecciona</option><option>1-5</option><option>6-15</option><option>16-50</option><option>Más de 50</option></select></div>
+        <select id="s-prof" data-sreq><option value="">Selecciona</option><option value="1-5">1-5</option><option value="6-15">6-15</option><option value="16-50">16-50</option><option value="más_de_50">Más de 50</option></select></div>
       <div class="ges-field full"><div class="ges-checks"><label><input type="checkbox" id="s-ejecutivo"> También quiero que un ejecutivo de Medinet me contacte.</label></div></div>
       <div class="ges-field full ges-sub-actions">
         <button type="button" class="ges-btn" id="ges-sub-btn">Avisarme</button>
@@ -1676,7 +1676,7 @@
 
   // Suscripción opcional (HubSpot). Si HS_FORM_ID está vacío, la sección no se muestra.
   var HS_PORTAL_ID = '21935835';
-  var HS_FORM_ID = '';
+  var HS_FORM_ID = '123f0ad9-027f-4d26-8cee-10101c157f3a';
   function showSub(){ if (HS_FORM_ID && $('ges-sub-ok').hidden) { $('ges-sub').hidden = false; } }
   function getCookie(n){ var m = document.cookie.match('(^|;)\\s*' + n + '=([^;]+)'); return m ? m[2] : undefined; }
   $('ges-sub-btn').addEventListener('click', function(){
@@ -1695,10 +1695,10 @@
         {name:'lastname', value: sp > 0 ? nombre.slice(sp + 1) : ''},
         {name:'email', value: $('s-mail').value.trim()},
         {name:'jobtitle', value: $('s-cargo').value},
-        {name:'company', value: $('s-inst').value.trim()},
+        {name:'nombre_de_la_empresa', value: $('s-inst').value.trim()},
         {name:'tipo_de_establecimiento', value: $('s-tipo').value},
-        {name:'numero_de_profesionales', value: $('s-prof').value},
-        {name:'quiere_contacto_ejecutivo', value: ejecutivo ? 'true' : 'false'}
+        {name:'cuntos_profesionales_hay_en_tu_clnica', value: $('s-prof').value},
+        {name:'cul_es_el_motivo_de_tu_consulta', value: ejecutivo ? 'quiero_que_un_ejecutivo_me_asesore' : 'deseo_recibir_información_general'}
       ],
       context: {pageUri: location.href, pageName: document.title, hutk: getCookie('hubspotutk')},
       legalConsentOptions: {consent: {consentToProcess: true, text: 'Al suscribirte aceptas nuestra política de privacidad. Usaremos tus datos para avisarte de cambios en el formulario GES y, solo si marcas la casilla, para que un ejecutivo te contacte.', communications: []}}
