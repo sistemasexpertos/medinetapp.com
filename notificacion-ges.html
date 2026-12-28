@@ -974,7 +974,16 @@
   .ges-read li a{display:block;border:1px solid #e8ebf0;border-radius:10px;padding:16px;color:#14213d;text-decoration:none;height:100%}
   .ges-read li a:hover{border-color:#295299}
   .ges-read small{display:block;color:#295299;font-weight:600;margin-bottom:4px}
-  .ges-suscribe{background:#f3f6fc;border:1px solid #d9e2f2;border-radius:14px;padding:24px;margin:26px 0 0}
+  .ges-modal{position:fixed;inset:0;z-index:100000;background:rgba(12,22,44,.6);display:flex;align-items:center;justify-content:center;padding:16px}
+  .ges-modal[hidden]{display:none}
+  .ges-suscribe{background:#fff;border-radius:16px;padding:30px 28px 24px;margin:0;position:relative;width:100%;max-width:760px;max-height:92vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.35);font-family:inherit}
+  .ges-close{position:absolute;top:10px;right:12px;width:38px;height:38px;border:0;border-radius:50%;background:#eef2f9;color:#14213d;font-size:24px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .ges-close:hover{background:#dfe6f3}
+  .ges-sub-head{padding-right:36px}
+  body.ges-noscroll{overflow:hidden}
+  .ges-modal *,.ges-modal *::before,.ges-modal *::after{box-sizing:border-box}
+  .ges-sub-head svg{flex:0 0 auto}
+  @media(max-width:600px){.ges-suscribe{padding:26px 18px 20px}}
   .ges-sub-head{display:flex;gap:14px;align-items:flex-start;color:#295299;margin-bottom:14px}
   .ges-sub-head h2{font-size:1.2rem;font-weight:700;color:#14213d;margin:0 0 4px}
   .ges-sub-head p{margin:0;color:#3d4657}
@@ -1131,10 +1140,12 @@
   </form>
 
 
-  <section class="ges-suscribe" id="ges-sub" aria-label="Aviso de cambios del formulario GES" hidden>
+  <div class="ges-modal" id="ges-sub" role="dialog" aria-modal="true" aria-labelledby="ges-sub-title" hidden>
+  <section class="ges-suscribe">
+    <button type="button" class="ges-close" id="ges-sub-close" aria-label="Cerrar">&times;</button>
     <div class="ges-sub-head">
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.7 21a2 2 0 0 1-3.4 0"></path></svg>
-      <div><h2>Recibe un aviso cuando la Superintendencia cambie el formulario GES</h2>
+      <div><h2 id="ges-sub-title">Recibe un aviso cuando la Superintendencia cambie el formulario GES</h2>
       <p>El formulario se ha modificado varias veces en los últimos años. Te escribimos solo cuando haya un cambio que debas aplicar.</p></div>
     </div>
     <form id="ges-sub-form" class="ges-grid" novalidate onsubmit="return false">
@@ -1156,6 +1167,7 @@
     </form>
     <div class="ges-sub-ok" id="ges-sub-ok" hidden><b>¡Listo!</b> Te avisaremos cuando cambie el formulario GES.</div>
   </section>
+  </div>
 
   <section class="ges-cta" aria-label="Medinet">
     <div>
@@ -1677,7 +1689,20 @@
   // Suscripción opcional (HubSpot). Si HS_FORM_ID está vacío, la sección no se muestra.
   var HS_PORTAL_ID = '21935835';
   var HS_FORM_ID = '123f0ad9-027f-4d26-8cee-10101c157f3a';
-  function showSub(){ if (HS_FORM_ID && $('ges-sub-ok').hidden) { $('ges-sub').hidden = false; } }
+  document.body.appendChild($('ges-sub'));
+  var subShown = false;
+  function showSub(){
+    if (!HS_FORM_ID || subShown || !$('ges-sub-ok').hidden) return;
+    subShown = true;
+    $('ges-sub').hidden = false;
+    document.body.classList.add('ges-noscroll');
+    setTimeout(function(){ $('s-nombre').focus(); }, 50);
+    push('ges_suscripcion_mostrada');
+  }
+  function hideSub(){ $('ges-sub').hidden = true; document.body.classList.remove('ges-noscroll'); }
+  $('ges-sub-close').addEventListener('click', hideSub);
+  $('ges-sub').addEventListener('click', function(e){ if (e.target === this) hideSub(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !$('ges-sub').hidden) hideSub(); });
   function getCookie(n){ var m = document.cookie.match('(^|;)\\s*' + n + '=([^;]+)'); return m ? m[2] : undefined; }
   $('ges-sub-btn').addEventListener('click', function(){
     var bad = [];
@@ -1704,7 +1729,7 @@
       legalConsentOptions: {consent: {consentToProcess: true, text: 'Al suscribirte aceptas nuestra política de privacidad. Usaremos tus datos para avisarte de cambios en el formulario GES y, solo si marcas la casilla, para que un ejecutivo te contacte.', communications: []}}
     };
     fetch('https://api.hsforms.com/submissions/v3/integration/submit/' + HS_PORTAL_ID + '/' + HS_FORM_ID, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)})
-      .then(function(r){ if (!r.ok) throw new Error(r.status); $('ges-sub-form').hidden = true; $('ges-sub-ok').hidden = false; push(ejecutivo ? 'ges_suscripcion_con_ejecutivo' : 'ges_suscripcion'); })
+      .then(function(r){ if (!r.ok) throw new Error(r.status); $('ges-sub-form').hidden = true; $('ges-sub-ok').hidden = false; setTimeout(hideSub, 3500); push(ejecutivo ? 'ges_suscripcion_con_ejecutivo' : 'ges_suscripcion'); })
       .catch(function(){ $('ges-sub-msg').textContent = 'No se pudo enviar. Inténtalo de nuevo en unos minutos.'; btn.disabled = false; });
   });
 
